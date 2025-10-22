@@ -349,7 +349,15 @@
         const authScreen = document.getElementById('auth-screen');
 
         // --- HELPERS ---
-        const formatCurrency = (amount) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(amount);
+        const formatCurrency = (amount) => {
+            const roundedAmount = Math.round(amount * 100) / 100;
+            return new Intl.NumberFormat('en-PH', {
+                style: 'currency',
+                currency: 'PHP',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(roundedAmount);
+        };
         const formatCurrencyForPDF = (amount) => {
             const numberPart = new Intl.NumberFormat('en-US', {
                 minimumFractionDigits: 2,
@@ -568,7 +576,7 @@
                 cycleSummaryHTML = `
                 <div class="card p-6">
                     <h3 class="text-xl font-bold mb-4">Current Cycle Summary</h3>
-                    <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
                         <div>
                             <p class="text-sm text-muted-foreground">Payable</p>
                             <p class="text-2xl font-bold">${formatCurrency(cyclePayable)}</p>
@@ -646,7 +654,7 @@
                                             <button onclick="app.deleteMember('${member.MemberID}')" class="bg-red-500 text-white px-3 py-1.5 rounded-md text-sm font-semibold ${can('delete_member') ? '' : 'opacity-50 cursor-not-allowed'}" ${can('delete_member') ? '' : 'disabled'}>Delete</button>
                                         </div>
                                      </div>
-                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 text-center">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mt-6 text-center">
                                         <div>
                                             <p class="text-xs text-muted-foreground">Total Amount</p>
                                             <p class="text-lg font-bold">${formatCurrency(contract.TotalAmount)}</p>
