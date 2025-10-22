@@ -349,11 +349,11 @@
         const authScreen = document.getElementById('auth-screen');
 
         // --- HELPERS ---
-        const formatCurrency = (amount) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(amount);
+        const formatCurrency = (amount) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount);
         const formatCurrencyForPDF = (amount) => {
             const numberPart = new Intl.NumberFormat('en-US', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
             }).format(amount);
             return `PHP ${numberPart}`;
         };
